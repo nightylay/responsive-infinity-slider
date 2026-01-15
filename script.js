@@ -164,6 +164,8 @@ sliderWrapper.addEventListener('touchstart', (e) => {
 })
 
 sliderWrapper.addEventListener('touchmove', (e) => {
+  if (isAnimation || startPosition === null) return
+
   sliderWrapper.classList.remove(stateClasses.hasTransition)
   let shiftX = e.changedTouches[0].clientX - startPosition
   currentOffset += shiftX
@@ -172,6 +174,8 @@ sliderWrapper.addEventListener('touchmove', (e) => {
 })
 
 sliderWrapper.addEventListener('touchend', (e) => {
+  if (startPosition === null) return
+
   sliderWrapper.classList.add(stateClasses.hasTransition)
   if (currentOffset < offsetXSlider - (getSlideWidth() / 2)) {
     isAnimation = true
@@ -204,8 +208,14 @@ sliderWrapper.addEventListener('touchend', (e) => {
       isAnimation = false
     }, { once: true })
   } else {
+    isAnimation = true
     sliderWrapper.style.transform = `translateX(${offsetXSlider}px)`
+    sliderWrapper.addEventListener('transitionend', () => {
+      isAnimation = false
+    }, { once: true })
   }
+  startPosition = null
+  currentOffset = null
 })
 
 buttonSliderNext.addEventListener('click', goToNextSlide)
