@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+h1,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgb(52, 57, 59);
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  list-style: none;
+}
+
+.header {
+  padding: 50px 15px;
+}
+
+.header-title {
+  text-align: center;
+  color: antiquewhite;
+}
+
+.slider-section {
+  padding-inline: 15px;
+}
+
+.slider {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  display: flex;
+  will-change: transform;
+}
+
+.slider-wrapper.has-transition {
+  transition: transform 0.4s ease;
+}
+
+.slider-slide {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  user-select: none;
+}
+
+.slider-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  padding-inline: 10px;
+  height: 36px;
+  font-size: 20px;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border-radius: 4px;
+  z-index: 10;
+  transition: background-color 0.2s;
+}
+
+.slider-button:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.slider-button-prev {
+  left: 10px;
+}
+
+.slider-button-next {
+  right: 10px;
+}
+
+.slider-pagination-list {
+  display: flex;
+  justify-content: center;
+  column-gap: 10px;
+  margin-block: 1.5em;
+}
+
+.slider-pagination-button {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 100%;
+  background-color: #6e6e6e;
+  cursor: pointer;
+}
+
+.slider-pagination-button.is-active {
+  background-color: antiquewhite;
+}
